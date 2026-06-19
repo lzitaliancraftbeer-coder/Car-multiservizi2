@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Multiservizi | Sicurezza e Servizi per le Infrastrutture Stradali</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABILI E RESET
+           ========================================================================== */
+        :root {
+            --bg-asfalto: #121212;
+            --bg-asfalto-light: #1a1a1a;
+            --yellow-segnaletica: #FFC107;
+            --yellow-glow: rgba(255, 193, 7, 0.3);
+            --red-accent: #D62828;
+            --text-light: #FFFFFF;
+            --text-muted: #A0A0A0;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-main);
+            background-color: var(--bg-asfalto);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        body {
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Utility Class per Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGAZIONE (PREMIUM GLASSMORPHISM STICKY)
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 5%;
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header.scrolled {
+            padding: 15px 5%;
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 193, 7, 0.1);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--yellow-segnaletica);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--yellow-segnaletica);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--yellow-segnaletica);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION (CON ANIMAZIONE CARREGGIATA STRADALE)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, rgba(26,26,26,0.4) 0%, rgba(18,18,18,1) 100%), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2069&auto=format&fit=crop') center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(12, 12, 12, 0.65);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin-top: -40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--yellow-segnaletica);
+            color: var(--bg-asfalto);
+            border: 2px solid var(--yellow-segnaletica);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--yellow-segnaletica);
+            box-shadow: 0 0 20px var(--yellow-glow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-light);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* WOW Effect: La strada infinita in fondo alla Hero */
+        .hero-roadway {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: #181818;
+            border-top: 3px solid #333;
+            z-index: 2;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .road-strips {
+            display: flex;
+            width: 200%;
+            animation: highwayScroll 12s linear infinite;
+        }
+
+        .strip {
+            width: 60px;
+            height: 6px;
+            background-color: var(--yellow-segnaletica);
+            margin-right: 60px;
+            flex-shrink: 0;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(255, 193, 7, 0.4);
+        }
+
+        @keyframes highwayScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ==========================================================================
+           4. SEZIONE AFFIDABILITÀ (STATISTICHE COUNTER)
+           ========================================================================== */
+        .stats-section {
+            padding: 100px 5%;
+            background-color: var(--bg-asfalto);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--yellow-segnaletica);
+            line-height: 1;
+            margin-bottom: 10px;
+            font-feature-settings: "tnum";
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           5. SEZIONE SERVIZI (CARTELLI STRADALI RIFLETTENTI)
+           ========================================================================== */
+        .services-section {
+            padding: 120px 5%;
+            background-color: var(--bg-asfalto-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* Card in stile cartello stradale tecnico */
+        .service-sign {
+            background-color: #121212;
+            border: 2px solid #282828;
+            padding: 40px 30px;
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        /* Vite di fissaggio finta agli angoli per estetica cartello metallico */
+        .service-sign::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 6px;
+            height: 6px;
+            background: #333;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px #444;
+        }
+
+        .service-sign-border {
+            position: absolute;
+            inset: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 25px;
+            color: var(--yellow-segnaletica);
+            transition: var(--transition-smooth);
+        }
+
+        .service-sign h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .service-sign p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Hover effetto catarifrangente / riflettente */
+        .service-sign:hover {
+            transform: translateY(-8px);
+            border-color: var(--yellow-segnaletica);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.08), inset 0 0 15px rgba(255, 193, 7, 0.03);
+        }
+
+        .service-sign:hover .service-sign-border {
+            border-color: rgba(255, 193, 7, 0.3);
+        }
+
+        .service-sign:hover h3 {
+            color: var(--yellow-segnaletica);
+        }
+
+        /* ==========================================================================
+           6. SEZIONE "IL NOSTRO PERCORSO" (STRADA VERTICALE TIMELINE)
+           ========================================================================== */
+        .timeline-section {
+            padding: 120px 5%;
+            background-color: var(--bg-asfalto);
+            position: relative;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 60px 0;
+        }
+
+        /* L'Asfalto verticale centrale */
+        .timeline-road {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #1a1a1a;
+            transform: translateX(-50%);
+            border-left: 2px solid #252525;
+            border-right: 2px solid #252525;
+            z-index: 1;
+        }
+
+        /* Linea di mezzeria gialla */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                var(--yellow-segnaletica) 0%, 
+                var(--yellow-segnaletica) 50%, 
+                transparent 50%, 
+                transparent 100%);
+            background-size: 10px 40px; /* Effetto linea tratteggiata */
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        /* Elementi della Timeline (Uscite Stradali) */
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            margin-bottom: 100px;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 60px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 60px;
+            text-align: left;
+        }
+
+        /* Snodo/Segnale d'uscita sulla strada */
+        .timeline-hub {
+            position: absolute;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: var(--bg-asfalto);
+            border: 4px solid var(--yellow-segnaletica);
+            border-radius: 50%;
+            z-index: 4;
+            box-shadow: 0 0 10px var(--yellow-segnaletica);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-hub {
+            right: -8px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-hub {
+            left: -8px;
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--yellow-segnaletica);
+            margin-bottom: 10px;
+            background: rgba(255, 193, 7, 0.1);
+            padding: 4px 12px;
+            border-radius: 3px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            max-width: 400px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content p {
+            margin-left: auto;
+        }
+
+        /* ==========================================================================
+           7. SEZIONE CHI SIAMO (LAYOUT MINIMAL A DUE COLONNE)
+           ========================================================================== */
+        .about-section {
+            padding: 120px 5%;
+            background-color: var(--bg-asfalto-light);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .about-text h2 span {
+            color: var(--yellow-segnaletica);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            filter: grayscale(30%) brightness(85%);
+            transition: var(--transition-smooth);
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%) brightness(100%);
+        }
+
+        /* ==========================================================================
+           8. COPERTURA TERRITORIALE (MAPPA STILIZZATA DARK)
+           ========================================================================== */
+        .map-section {
+            padding: 120px 5%;
+            background-color: var(--bg-asfalto);
+            text-align: center;
+        }
+
+        .map-container {
+            max-width: 800px;
+            margin: 40px auto 0 auto;
+            position: relative;
+            background: rgba(26, 26, 26, 0.5);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Rappresentazione astratta della mappa di presenza stradale */
+        .map-svg {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            fill: #222;
+        }
+
+        /* Punti di presenza luminosi */
+        .map-pointer {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: var(--yellow-segnaletica);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* Coordinate simulate sul box */
+        .p1 { top: 35%; left: 45%; }
+        .p2 { top: 55%; left: 52%; }
+        .p3 { top: 70%; left: 58%; }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 193, 7, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+        }
+
+        /* ==========================================================================
+           9. SEZIONE CTA FINALE (CARTELLO TRIANGOLARE ELEGANTE)
+           ========================================================================== */
+        .cta-section {
+            padding: 120px 5%;
+            background-color: var(--bg-asfalto-light);
+            display: flex;
+            justify-content: center;
+        }
+
+        .sign-triangular {
+            width: 100%;
+            max-width: 600px;
+            background: #121212;
+            border: 4px solid var(--yellow-segnaletica);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%); /* Forma a triangolo stradale */
+            padding: 120px 80px 60px 80px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        /* Overlay interno per gestire il testo dentro la clip-path del triangolo */
+        .sign-inner-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .sign-triangular h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .sign-triangular .btn-primary {
+            background-color: var(--red-accent);
+            border-color: var(--red-accent);
+            color: var(--text-light);
+        }
+
+        .sign-triangular .btn-primary:hover {
+            background-color: transparent;
+            color: var(--red-accent);
+            box-shadow: 0 0 20px rgba(214, 40, 40, 0.4);
+        }
+
+        .sign-triangular:hover {
+            box-shadow: 0 0 35px var(--yellow-glow);
+            transform: scale(1.02);
+        }
+
+        /* ==========================================================================
+           10. FOOTER
+           ========================================================================== */
+        .footer {
+            background-color: var(--bg-asfalto);
+            border-top: 4px solid var(--yellow-segnaletica); /* Linea gialla continua */
+            padding: 80px 5% 40px 5%;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul {
+            padding: 0;
+        }
+
+        .footer-col a:hover {
+            color: var(--yellow-segnaletica);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           11. RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.8rem; }
+            .about-container { grid-template-columns: 1fr; gap: 40px; }
+            .about-image img { height: 350px; }
+            .stats-grid { grid-template-columns: 1fr; gap: 30px; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 20px 5%; }
+            .nav-menu { display: none; } /* Ideale inserimento menu hamburger qui */
+            .hero h1 { font-size: 2.2rem; }
+            .btn-container { flex-direction: column; gap: 15px; }
+            .timeline-road, .timeline-line { left: 20px; transform: none; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 50px !important; padding-right: 0 !important; }
+            .timeline-hub { left: 12px !important; right: auto !important; }
+            .timeline-item:nth-child(odd) .timeline-content p { margin-left: 0; }
+            .sign-triangular { clip-path: none; border-radius: 8px; padding: 60px 30px; }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <a href="#" class="logo">
+            CAR <span>MULTISERVIZI</span>
+        </a>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#servizi" class="nav-link">Servizi</a></li>
+                <li><a href="#percorso" class="nav-link">Chi Siamo</a></li>
+                <li><a href="#contatti" class="nav-link">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="reveal">Sicurezza e Servizi per le<br>Infrastrutture Stradali</h1>
+            <p class="reveal">Interventi professionali ad alta precisione tecnica per enti pubblici, autostrade e aziende private.</p>
+            <div class="btn-container reveal">
+                <a href="#contatti" class="btn btn-primary">Richiedi Preventivo</a>
+                <a href="#servizi" class="btn btn-secondary">Scopri i Servizi</a>
+            </div>
+        </div>
+        
+        <div class="hero-roadway">
+            <div class="road-strips">
+                <div class="strip"></div><div class="strip"></div><div class="strip"></div>
+                <div class="strip"></div><div class="strip"></div><div class="strip"></div>
+                <div class="strip"></div><div class="strip"></div><div class="strip"></div>
+                <div class="strip"></div><div class="strip"></div><div class="strip"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 class="counter" data-target="20">0</h3>
+                <p>Anni di Esperienza</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="500">0</h3>
+                <p>Interventi Effettuati</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="100">0</h3>
+                <p>Grandi Clienti Serviti</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servizi" class="services-section">
+        <div class="section-header reveal">
+            <h2>Soluzioni Infrastrutturali Nazionali</h2>
+            <p>Operiamo nel pieno rispetto delle normative vigenti, garantendo standard qualitativi d'eccellenza e materiali certificati.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-sign reveal">
+                <div class="service-sign-border"></div>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 22h20L12 2zM12 9v4M12 17h.01"/>
+                </svg>
+                <h3>Segnaletica Stradale</h3>
+                <p>Tracciamento segnaletica orizzontale e installazione cartellonistica verticale conforme al Codice della Strada.</p>
+            </div>
+
+            <div class="service-sign reveal">
+                <div class="service-sign-border"></div>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+                </svg>
+                <h3>Sicurezza Cantieri</h3>
+                <p>Messa in sicurezza di cantieri stradali e autostradali con sistemi di ritenuta e delineatori d'ostacolo.</p>
+            </div>
+
+            <div class="service-sign reveal">
+                <div class="service-sign-border"></div>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+                <h3>Manutenzione Stradale</h3>
+                <p>Ripristino del manto stradale, rifacimento asfalto, chiusura buche e manutenzione ordinaria/straordinaria.</p>
+            </div>
+
+            <div class="service-sign reveal">
+                <div class="service-sign-border"></div>
+                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <h3>Pronto Intervento</h3>
+                <p>Sopralluoghi tecnici immediati e ripristino della viabilità a seguito di incidenti o anomalie strutturali.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="percorso" class="timeline-section">
+        <div class="section-header reveal">
+            <h2>Il Nostro Percorso</h2>
+            <p>I valori aziendali che guidano i nostri cantieri, chilometro dopo chilometro.</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-road"></div>
+            <div class="timeline-line" id="roadLine"></div>
+
+            <div class="timeline-item">
+                <div class="timeline-hub"></div>
+                <div class="timeline-content">
+                    <span class="timeline-badge">Uscita 1</span>
+                    <h3>Esperienza</h3>
+                    <p>Da oltre vent'anni gestiamo commesse complesse per il dispiegamento di reti infrastrutturali e viarie stabili.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-hub"></div>
+                <div class="timeline-content">
+                    <span class="timeline-badge">Uscita 2</span>
+                    <h3>Professionalità</h3>
+                    <p>Un ufficio tecnico dedicato e maestranze altamente specializzate fornite delle migliori attrezzature sul mercato.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-hub"></div>
+                <div class="timeline-content">
+                    <span class="timeline-badge">Uscita 3</span>
+                    <h3>Sicurezza</h3>
+                    <p>Zero compromessi. Ogni cantiere è progettato per tutelare l'incolumità degli operatori e degli automobilisti.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-hub"></div>
+                <div class="timeline-content">
+                    <span class="timeline-badge">Uscita 4</span>
+                    <h3>Affidabilità</h3>
+                    <p>Tempi di consegna certi, ottimizzazione dei costi e conformità totale ai capitolati d'appalto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-text reveal">
+                <h2>Partner di fiducia per <span>Enti e Imprese</span></h2>
+                <p>Car Multiservizi si posiziona nel panorama italiano come player di riferimento per la gestione e manutenzione delle infrastrutture stradali. Collaboriamo attivamente con Comuni, Province, ANAS e primarie imprese edili private.</p>
+                <p>La nostra flotta di mezzi operativi all'avanguardia ci permette di intervenire tempestivamente su qualsiasi tipologia di tratta viaria, garantendo durabilità strutturale e precisione esecutiva in ogni opera eseguita.</p>
+            </div>
+            <div class="about-image reveal">
+                <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?q=80&w=2070&auto=format&fit=crop" alt="Mezzi e Cantieri Car Multiservizi">
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="section-header reveal">
+            <h2>Presenza Operativa Digitale</h2>
+            <p>Copertura capillare del territorio con centri logistici strategici per garantire interventi e logistica rapidi.</p>
+        </div>
+        <div class="map-container reveal">
+            <svg class="map-svg" viewBox="0 0 500 500">
+                <path d="M220,50 Q280,40 320,100 T380,220 T290,380 T180,450 T120,300 T150,150 Z" fill="none" stroke="#2a2a2a" stroke-width="2" stroke-dasharray="5,5"/>
+                <path d="M250,100 L270,180 L320,250 L280,330" fill="none" stroke="rgba(255,193,7,0.1)" stroke-width="3"/>
+            </svg>
+            <div class="map-pointer p1"></div>
+            <div class="map-pointer p2"></div>
+            <div class="map-pointer p3"></div>
+        </div>
+    </section>
+
+    <section id="contatti" class="cta-section">
+        <div class="sign-triangular reveal">
+            <div class="sign-inner-content">
+                <h2>Hai bisogno di un intervento tecnico?</h2>
+                <a href="mailto:info@carmultiservizi.it" class="btn btn-primary">Richiedi un Preventivo</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Car Multiservizi</h4>
+                <p>Sicurezza, manutenzione ed efficienza per la rete viaria e le infrastrutture pubbliche e private.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Servizi</h4>
+                <ul>
+                    <li><a href="#servizi">Segnaletica Stradale</a></li>
+                    <li><a href="#servizi">Sicurezza Cantieri</a></li>
+                    <li><a href="#servizi">Manutenzione Manti</a></li>
+                    <li><a href="#servizi">Pronto Intervento</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sede Legale & Contatti</h4>
+                <p>Via dell'Asfalto, 42<br>00100 Roma (RM)</p>
+                <p>T: +39 06 1234567<br>E: info@carmultiservizi.it</p>
+            </div>
+            <div class="footer-col">
+                <h4>Note Legali</h4>
+                <p>P.IVA 01234567890<br>C.F. 01234567890<br>REA: RM-987654</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Car Multiservizi. Tutti i diritti riservati.</p>
+            <p>Progettazione Tecnica e Sviluppo Avanzato.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- GESTIONE HEADER IN SCROLL ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- INTERSECTION OBSERVER PER SCROLL REVEAL (ELEMENTI GENERICI) ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealElements.forEach(element => revealObserver.observe(element));
+
+            // --- ANIMAZIONE TIMELINE "IL NOSTRO PERCORSO" ---
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            timelineItems.forEach(item => timelineObserver.observe(item));
+
+            // --- CONTATORE NUMERICO ANIMATO ---
+            const counters = document.querySelectorAll('.counter');
+            const countObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = +entry.target.getAttribute('data-target');
+                        let count = 0;
+                        const speed = target / 40; // Velocità proporzionale al target
+                        
+                        const updateCount = () => {
+                            count += speed;
+                            if (count < target) {
+                                entry.target.innerText = Math.floor(count) + "+";
+                                setTimeout(updateCount, 25);
+                            } else {
+                                entry.target.innerText = target + "+";
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(entry.target); // Ferma l'osservazione dopo l'animazione
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => countObserver.observe(counter));
+        });
+    </script>
+</body>
+</html>
